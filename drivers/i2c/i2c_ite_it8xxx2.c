@@ -1068,6 +1068,8 @@ static int i2c_it8xxx2_transfer(const struct device *dev, struct i2c_msg *msgs,
 	}
 	/* Save return value. */
 	ret = i2c_parsing_return_value(dev);
+	/* Discard completion tokens before allowing the next transfer. */
+	k_sem_reset(&data->device_sync_sem);
 	/* Unlock mutex of i2c controller */
 	k_mutex_unlock(&data->mutex);
 
